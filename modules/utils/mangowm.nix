@@ -72,7 +72,6 @@ let
         enable_floating_snap=1
         snap_distance=30
         drag_tile_to_tile=1
-        drag_tile_small=1
         sync_obj_enable=1
 
         # ===== Клавиатура =====
@@ -91,6 +90,9 @@ let
         scroller_focus_center=${if userspace.theme.preset.workspaces.center_focus then "1" else "0"}
         scroller_default_proportion_single=1.0
         scroller_proportion_preset=0.5,0.8,1.0
+
+        workspace_overview_scroll_direction=vertical
+        workspace_overview_scroll_ratio = 0.4
 
         ${lib.concatMapStrings (r: "window_rule=app_id:${r.app_id},${r.rule}\n") userspace.theme.preset.workspaces.window_rules}
         ${lib.concatMapStrings (p: "monitor_rule=name:^${p.d}$,width:${p.w},height:${p.h},refresh:${p.r},x:${p.x},y:${p.y}\n") userspace.system.displays.params}
@@ -132,8 +134,7 @@ let
         bind = ALT, a, focusdir, left
         bind = ALT, d, focusdir, right
 
-        bind = SUPER, Tab, toggleoverview
-        bind = ALT, Tab, toggleoverview
+        bind = ALT, Tab, toggleworkspaceoverview, scroll_all
 
         # ===== Перемещение окон в тайле =====
         bind = SUPER+SHIFT, Left, exchange_client, left
