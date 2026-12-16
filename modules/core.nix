@@ -19,6 +19,7 @@
         ./bootload.nix
         ./containers.nix
         ./pkgs.nix
+        ./prox.nix
         ./shared.nix
         ./shell.nix
         ./systemconfig.nix
@@ -29,7 +30,6 @@
         ./utils/luciole.nix
         ./utils/mangowm.nix
         ./utils/noctalia.nix
-        ./utils/prox.nix
         ./utils/sunshine.nix
         ./utils/wine.nix
     ];
