@@ -26,8 +26,10 @@
 
         ./utils/displaymanagers.nix
         ./utils/kitty.nix
+        ./utils/luciole.nix
         ./utils/mangowm.nix
         ./utils/noctalia.nix
+        ./utils/prox.nix
         ./utils/sunshine.nix
         ./utils/wine.nix
     ];
