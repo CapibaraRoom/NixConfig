@@ -48,7 +48,7 @@
     boot.supportedFilesystems = [ "ntfs" "exfat" "btrfs" "xfs" "ext4" ];
     boot.blacklistedKernelModules = [ "ntfs3" ];
     
-    services.gvfs.enable = userspace.partitions.usbAutomount;
+    services.gvfs.enable = true;
     services.udisks2.enable = userspace.partitions.usbAutomount;
     services.udisks2.mountOnMedia = true;
     
