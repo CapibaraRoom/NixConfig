@@ -29,13 +29,13 @@
         system.allowUnfree = true;
         system.fonts     = with pkgs; [ corefonts ];
         system.packages  = with pkgs; [
-            (pcmanfm.overrideAttrs (o: { postFixup = "${o.postFixup or ""}rm -f $out/share/applications/pcmanfm-desktop-pref.desktop"; }))
+            # (pcmanfm.overrideAttrs (o: { postFixup = "${o.postFixup or ""}rm -f $out/share/applications/pcmanfm-desktop-pref.desktop"; }))
 
             fastfetch genact gotop yazi
             gparted helium vscodium onlyoffice-desktopeditors
             loupe showtime impression fragments resources
             # drawpile freecad orca-slicer 
-            zapret-rust tg-ws-proxy telegram-desktop max-messenger
+            tg-proxy telegram-desktop # ayugram-desktop max-messenger
             # (retroarch.withCores (cores: with cores; [ mgba ]))
         ];
 
@@ -86,15 +86,15 @@
         # programs.podman.enable = true;
     };
 
-    systemd.user.services.ayugram = {
-        description = "AyuGram Desktop (autostart minimized)";
-        wantedBy = [ "default.target" ];
-        serviceConfig = {
-            Type = "simple";
-            ExecStart = "${pkgs.ayugram-desktop}/bin/AyuGram -startintray";
-            Restart = "on-failure";
-            RestartSec = 5;
-            StartLimitBurst = 3;
-        };
-    };
+    # systemd.user.services.ayugram = {
+    #     description = "AyuGram Desktop (autostart minimized)";
+    #     wantedBy = [ "default.target" ];
+    #     serviceConfig = {
+    #         Type = "simple";
+    #         ExecStart = "${pkgs.ayugram-desktop}/bin/AyuGram -startintray";
+    #         Restart = "on-failure";
+    #         RestartSec = 5;
+    #         StartLimitBurst = 3;
+    #     };
+    # };
 }
